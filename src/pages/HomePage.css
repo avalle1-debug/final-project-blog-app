@@ -1,0 +1,438 @@
+.home {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cream);
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 64px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.18;
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #d4af64, transparent 70%);
+  top: -100px;
+  right: -100px;
+  animation: float1 12s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #8b6914, transparent 70%);
+  bottom: -80px;
+  left: -80px;
+  animation: float2 16s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-40px, 40px);
+  }
+}
+
+@keyframes float2 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(30px, -30px);
+  }
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  text-align: center;
+  padding: 2rem;
+  animation: fade-up 0.9s ease both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fade-up 0.9s ease 0.1s both;
+}
+
+.eyebrow-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.hero-title {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--cream);
+  margin: 0 0 1.5rem;
+  opacity: 0;
+  animation: fade-up 0.9s ease 0.2s both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+
+.hero-sub {
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(240, 230, 210, 0.65);
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  opacity: 0;
+  animation: fade-up 0.9s ease 0.35s both;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fade-up 0.9s ease 0.5s both;
+}
+
+.hero-welcome {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  color: rgba(240, 230, 210, 0.7);
+}
+
+.hero-welcome strong {
+  color: var(--gold);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 210, 0.3);
+  opacity: 0;
+  animation: fade-up 0.9s ease 0.9s both;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(212, 175, 100, 0.4), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: #0a0805;
+  border: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.8rem 2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-primary:hover {
+  background: #e8c46a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 100, 0.25);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(240, 230, 210, 0.25);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  padding: 0.8rem 2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── Featured ── */
+.featured {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(212, 175, 100, 0.15);
+  padding-bottom: 1.5rem;
+}
+
+.section-title {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin: 0;
+}
+
+.see-all {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.see-all:hover {
+  opacity: 0.7;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: rgba(212, 175, 100, 0.08);
+  border: 1px solid rgba(212, 175, 100, 0.08);
+}
+
+.featured-card {
+  background: var(--bg);
+  padding: 2.5rem;
+  cursor: pointer;
+  transition: background 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.featured-card:hover {
+  background: rgba(212, 175, 100, 0.04);
+}
+
+.card-large {
+  grid-column: span 2;
+}
+
+.card-tag {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.card-title {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.card-large .card-title {
+  font-size: 2rem;
+}
+
+.card-excerpt {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  color: rgba(240, 230, 210, 0.55);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(240, 230, 210, 0.07);
+}
+
+.read-time {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.75rem;
+  color: rgba(240, 230, 210, 0.35);
+}
+
+.read-link {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.2s;
+}
+
+.featured-card:hover .read-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── CTA Banner ── */
+.cta-banner {
+  border-top: 1px solid rgba(212, 175, 100, 0.12);
+  border-bottom: 1px solid rgba(212, 175, 100, 0.12);
+  background: linear-gradient(135deg, rgba(212, 175, 100, 0.04), transparent);
+}
+
+.cta-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cta-deco {
+  color: var(--gold);
+  opacity: 0.4;
+  font-size: 0.8rem;
+  letter-spacing: 0.5em;
+}
+
+.cta-inner h2 {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin: 0;
+}
+
+.cta-inner p {
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  color: rgba(240, 230, 210, 0.55);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Footer ── */
+.home-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3rem 2rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  color: rgba(240, 230, 210, 0.25);
+  letter-spacing: 0.05em;
+}
+
+.brand-text-footer {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  font-size: 1.1rem;
+  color: rgba(212, 175, 100, 0.4);
+}
+
+@media (max-width: 768px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-large {
+    grid-column: span 1;
+  }
+  .hero-title {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+  }
+}
